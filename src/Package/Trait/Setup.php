@@ -312,7 +312,11 @@ trait Setup {
                 }
             }
             if(!$is_found){
-                echo Cli::error('Extension ' . $content_type->extension . ' not found in the "extension list", please add it manually.') . PHP_EOL;
+                if(is_object($content_type)){
+                    echo Cli::error('Extension ' . $content_type->extension . ' not found in the "extension list", please add it manually.') . PHP_EOL;
+                } else {
+                    ddd($content_type);
+                }
                 echo Core::binary($object) . ' raxon/server extension create -extension=' . $content_type->extension . ' -file_extension=... ' .  PHP_EOL;
             } else {
                 $is_found = false;
