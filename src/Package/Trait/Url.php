@@ -69,6 +69,18 @@ trait Url {
         }
         $class = 'System.Server';
         $server = $node->record($class, $node->role_system(), []);
+        if(
+            is_array($server) &&
+            array_key_exists('node', $server) &&
+            is_object($server['node']) &&
+            property_exists($server['node'], 'uuid')
+        ){
+            $patch = [];
+            $patch['uuid'] = $server['node']->uuid;
+            $patch['url'] = '*';
+            $patch = $node->patch($class, $node->role_system(), $patch);
+            ddd($patch);
+        }
         ddd($server);
         return $response;
     }
