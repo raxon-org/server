@@ -67,6 +67,9 @@ trait Url {
             ];
             $response = $node->create($class, $node->role_system(), $record);
         }
+        $class = 'System.Server';
+        $server = $node->record($class, $node->role_system(), []);
+        ddd($server);
         return $response;
     }
 
