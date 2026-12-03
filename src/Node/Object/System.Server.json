@@ -79,8 +79,7 @@
                 "name": "url",
                 "type": "array",
                 "relation": true,
-                "is_multiple": true,
-                "limit": "*"
+                "is_multiple": true
             },
             {
                 "name": "cors",

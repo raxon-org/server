@@ -77,7 +77,7 @@ trait Url {
         ){
             $patch = [];
             $patch['uuid'] = $server['node']->uuid;
-            $patch['url'] = ['*'];
+            $patch['url'] = [ $response['node']->uuid, ...$server['node']->url ];
             $patch = $node->patch($class, $node->role_system(), $patch);
             ddd($patch);
         }
