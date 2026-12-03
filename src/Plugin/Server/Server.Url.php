@@ -14,6 +14,9 @@ trait Server_Url {
         $name = str_replace('.', '-', $name);
         $url = $object->config('server.url.' . $name . '.' . $object->config('framework.environment'));
         if(empty($url)){
+
+
+
             throw new Exception('Server url not found, is it manually configured: ' . $name);
         }
         if(
