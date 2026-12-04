@@ -78,10 +78,8 @@ trait Url {
             $patch = [];
             $patch['uuid'] = $server['node']->uuid;
             $patch['url'] = [ 'limit' => '*' ];
-            $patch = $node->patch($class, $node->role_system(), $patch);
-            ddd($patch);
+            $response_patch = $node->patch($class, $node->role_system(), $patch);
         }
-        ddd($server);
         return $response;
     }
 
