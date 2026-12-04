@@ -23,7 +23,7 @@ trait Cors {
         }
         if(!property_exists($options, 'domain')){
             $exception = [];
-            $exception[] = 'Invalid options -domain=...';
+            $exception[] = 'Invalid options -domain[]=...';
             $exception[] = Core::binary($object) . ' raxon/server cors create -domain[]=\'example.com\' -domain[]=\'*.example.com\'';
             throw new Exception(implode(PHP_EOL, $exception));
         }
