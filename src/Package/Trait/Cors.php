@@ -3,6 +3,7 @@ namespace Package\Raxon\Server\Trait;
 
 use Exception;
 use Raxon\Exception\AuthorizationException;
+use Raxon\Module\Core;
 use Raxon\Node\Module\Node;
 use Raxon\Node\Service\Security;
 
@@ -20,6 +21,12 @@ trait Cors {
         if(!property_exists($options, 'function')){
             $options->function = __FUNCTION__;
         }
+        if(!property_exists($options, 'domain')){
+            $exception = [];
+            $exception[] = 'Invalid options -domain=...';
+            $exception[] = Core::binary($object) . ' raxon/server cors create -domain[]=\'example.com\' -domain[]=\'*.example.com\'';
+            throw new Exception(implode(PHP_EOL, $exception));
+        }
         $options->relation = false;
         if (!Security::is_granted(
             $class,
@@ -29,6 +36,41 @@ trait Cors {
             return false;
         }
         $response = $node->record($class, $node->role_system());
+        if(!$response){
+            $record = (object)[
+                '#class' => $class,
+                'header' => (object)[
+                    'expose' => [
+                        'Cache-Control',
+                        'Content-Language',
+                        'Content-Length',
+                        'Content-Type',
+                        'Expires',
+                        'Last-Modified',
+                        'Pragma'
+                    ],
+                    'allow' => [
+                        'Origin',
+                        'Cache-Control',
+                        'Content-Type',
+                        'Authorization',
+                        'X-Requested-With',
+                    ]
+                ],
+                'domain' => [],
+                'allow_credential' => true,
+                'max_age' => 86400,
+                'method' => [
+                    'GET',
+                    'POST',
+                    'PATCH',
+                    'PUT',
+                    'DELETE',
+                    'OPTIONS'
+                ]
+            ];
+            $response = $node->create($class, $node->role_system(), $record);
+        }
         ddd($response);
 
 
