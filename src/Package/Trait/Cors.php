@@ -41,91 +41,87 @@ trait Cors {
         )) {
             return false;
         }
-        $response = $node->record($class, $node->role_system());
-        if(!$response){
-            $record = (object)[
-                '#class' => $class,
-                'header' => (object)[
-                    'expose' => [
-                        'Cache-Control',
-                        'Content-Language',
-                        'Content-Length',
-                        'Content-Type',
-                        'Expires',
-                        'Last-Modified',
-                        'Pragma'
-                    ],
-                    'allow' => [
-                        'Origin',
-                        'Cache-Control',
-                        'Content-Type',
-                        'Authorization',
-                        'X-Requested-With',
-                    ]
+        $record = (object)[
+            '#class' => $class,
+            'header' => (object)[
+                'expose' => [
+                    'Cache-Control',
+                    'Content-Language',
+                    'Content-Length',
+                    'Content-Type',
+                    'Expires',
+                    'Last-Modified',
+                    'Pragma'
                 ],
-                'domain' => [],
-                'allow_credential' => true,
-                'max_age' => 86400,
-                'method' => [
-                    'GET',
-                    'POST',
-                    'PATCH',
-                    'PUT',
-                    'DELETE',
-                    'OPTIONS'
+                'allow' => [
+                    'Origin',
+                    'Cache-Control',
+                    'Content-Type',
+                    'Authorization',
+                    'X-Requested-With',
                 ]
-            ];
-            if(
-                property_exists($options, 'header') &&
-                property_exists($options->header, 'expose') &&
-                is_array($options->header->expose)
-            ){
-                $record->header->expose = $options->header->expose;
-            }
-            if(
-                property_exists($options, 'header') &&
-                property_exists($options->header, 'allow') &&
-                is_array($options->header->allow)
-            ){
-                $record->header->allow = $options->header->allow;
-            }
-            if(
-                property_exists($options, 'domain') &&
-                is_array($options->domain)
-            ){
-                $record->domain = $options->domain;
-            }
-            if(property_exists($options, 'allow_credential')){
-                $record->allow_credential = $options->allow_credential;
-                if(
-                    is_string($record->allow_credential) &&
-                    in_array(
-                        $record->allow_credential,
-                        [
-                            '1',
-                            'true',
-                            true
-                        ],
-                        true
-                    )
-                ){
-                    $record->allow_credential = true;
-                } else {
-                    $record->allow_credential = false;
-                }
-            }
-            if(property_exists($options, 'max_age')){
-                $record->max_age = intval($options->max_age);
-            }
-            if(
-                property_exists($options, 'method') &&
-                is_array($options->method)
-            ){
-                $record->method = $options->method;
-            }
-            $response = $node->create($class, $node->role_system(), $record);
+            ],
+            'domain' => [],
+            'allow_credential' => true,
+            'max_age' => 86400,
+            'method' => [
+                'GET',
+                'POST',
+                'PATCH',
+                'PUT',
+                'DELETE',
+                'OPTIONS'
+            ]
+        ];
+        if(
+            property_exists($options, 'header') &&
+            property_exists($options->header, 'expose') &&
+            is_array($options->header->expose)
+        ){
+            $record->header->expose = $options->header->expose;
         }
-        ddd($response);
+        if(
+            property_exists($options, 'header') &&
+            property_exists($options->header, 'allow') &&
+            is_array($options->header->allow)
+        ){
+            $record->header->allow = $options->header->allow;
+        }
+        if(
+            property_exists($options, 'domain') &&
+            is_array($options->domain)
+        ){
+            $record->domain = $options->domain;
+        }
+        if(property_exists($options, 'allow_credential')){
+            $record->allow_credential = $options->allow_credential;
+            if(
+                is_string($record->allow_credential) &&
+                in_array(
+                    $record->allow_credential,
+                    [
+                        '1',
+                        'true',
+                        true
+                    ],
+                    true
+                )
+            ){
+                $record->allow_credential = true;
+            } else {
+                $record->allow_credential = false;
+            }
+        }
+        if(property_exists($options, 'max_age')){
+            $record->max_age = intval($options->max_age);
+        }
+        if(
+            property_exists($options, 'method') &&
+            is_array($options->method)
+        ){
+            $record->method = $options->method;
+        }
+        $response = $node->create($class, $node->role_system(), $record);
         $class = 'System.Server';
         $server = $node->record($class, $node->role_system(), []);
         if(
@@ -136,12 +132,10 @@ trait Cors {
         ){
             $patch = [];
             $patch['uuid'] = $server['node']->uuid;
-            $patch['cors'] = '*';
+            $patch['cors'] = $response['node']->uuid ?? '*';
             $response_patch = $node->patch($class, $node->role_system(), $patch);
             d($response_patch);
         }
         return $response;
     }
-
-
 }
