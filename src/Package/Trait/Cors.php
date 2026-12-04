@@ -43,7 +43,11 @@ trait Cors {
         }
         $response = $node->record($class, $node->role_system());
         if($response){
-            ddd($response);
+            $delete = [
+                'uuid' => $response['node']->uuid,
+            ];
+            $response_delete = $node->delete($class, $node->role_system(), $delete);
+            ddd($response_delete);
         }
         $record = (object)[
             '#class' => $class,
