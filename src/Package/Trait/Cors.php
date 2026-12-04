@@ -27,6 +27,12 @@ trait Cors {
             $exception[] = Core::binary($object) . ' raxon/server cors create -domain[]=\'example.com\' -domain[]=\'*.example.com\'';
             throw new Exception(implode(PHP_EOL, $exception));
         }
+        if(!is_array($options->domain)){
+            $exception = [];
+            $exception[] = 'Invalid options -domain[]=...';
+            $exception[] = Core::binary($object) . ' raxon/server cors create -domain[]=\'example.com\' -domain[]=\'*.example.com\'';
+            throw new Exception(implode(PHP_EOL, $exception));
+        }
         $options->relation = false;
         if (!Security::is_granted(
             $class,
