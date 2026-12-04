@@ -141,7 +141,6 @@ trait Cors {
             $patch['uuid'] = $server['node']->uuid;
             $patch['cors'] = $response['node']->uuid ?? '*';
             $response_patch = $node->patch($class, $node->role_system(), $patch);
-            d($response_patch);
         }
         return $response;
     }
