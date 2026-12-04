@@ -41,6 +41,10 @@ trait Cors {
         )) {
             return false;
         }
+        $response = $node->record($class, $node->role_system());
+        if($response){
+            ddd($response);
+        }
         $record = (object)[
             '#class' => $class,
             'header' => (object)[
