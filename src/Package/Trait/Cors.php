@@ -144,4 +144,13 @@ trait Cors {
         }
         return $response;
     }
+
+    public function domain_add(object $flags, object $options): mixed
+    {
+        $object = $this->object();
+        $node = new Node($object);
+        $class = 'System.Server.Cors';
+        $response = $node->record($class, $node->role_system());
+        ddd($response);
+    }
 }
