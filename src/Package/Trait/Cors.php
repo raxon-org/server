@@ -2,7 +2,7 @@
 namespace Package\Raxon\Server\Trait;
 
 use Exception;
-use Raxon\Exception\AuthorizationException;
+use Raxon\Exception\ObjectException;
 use Raxon\Module\Core;
 use Raxon\Node\Module\Node;
 use Raxon\Node\Service\Security;
@@ -145,12 +145,23 @@ trait Cors {
         return $response;
     }
 
-    public function domain_add(object $flags, object $options): mixed
+    /**
+     * @throws ObjectException
+     */
+    public function domain_add(object $flags, object $options): array|null|false
     {
         $object = $this->object();
         $node = new Node($object);
         $class = 'System.Server.Cors';
+        if (!Security::is_granted(
+            $class,
+            $node->role_system(),
+            $options
+        )) {
+            return false;
+        }
         $response = $node->record($class, $node->role_system());
-        ddd($response);
+        d($response);
+        return $response;
     }
 }
