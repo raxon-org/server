@@ -147,9 +147,13 @@ trait Cors {
 
     /**
      * @throws ObjectException
+     * @throws Exception
      */
     public function domain_add(object $flags, object $options): array|null|false
     {
+        if(!property_exists($options, 'function')){
+            $options->function = __FUNCTION__;
+        }
         $object = $this->object();
         $node = new Node($object);
         $class = 'System.Server.Cors';
