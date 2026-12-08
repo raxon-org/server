@@ -187,4 +187,51 @@ trait Cors {
         $exception[] = 'app raxon/server cors create -domain[]=\'example.com\' -domain[]=\'*.example.com\'';
         throw new Exception(implode(PHP_EOL, $exception));
     }
+
+    /**
+     * @throws ObjectException
+     * @throws Exception
+     */
+    public function domain_delete(object $flags, object $options): array|null|false
+    {
+        if (!property_exists($options, 'function')) {
+            $options->function = __FUNCTION__;
+        }
+        $object = $this->object();
+        $node = new Node($object);
+        $class = 'System.Server.Cors';
+        if (!Security::is_granted(
+            $class,
+            $node->role_system(),
+            $options
+        )) {
+            return false;
+        }
+        $response = $node->record($class, $node->role_system());
+        $domains = (array)$response['node']->domain ?? [];
+        foreach ($domains as $nr => $domain) {
+            foreach ($options->domain as $domain_delete) {
+                if ($domain === $domain_delete) {
+                    unset($domains[$nr]);
+                }
+            }
+        }
+        if (
+            is_array($response) &&
+            array_key_exists('node', $response) &&
+            is_object($response['node']) &&
+            property_exists($response['node'], 'uuid')
+        ) {
+            $patch = [
+                'uuid' => $response['node']->uuid,
+                'domain' => $domains,
+            ];
+            return $node->patch($class, $node->role_system(), $patch);
+        }
+        $exception = [];
+        $exception[] = 'No cors object, aborting...';
+        $exception[] = 'Use below to get started:';
+        $exception[] = 'app raxon/server cors create -domain[]=\'example.com\' -domain[]=\'*.example.com\'';
+        throw new Exception(implode(PHP_EOL, $exception));
+    }
 }
