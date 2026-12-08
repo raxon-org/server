@@ -118,7 +118,9 @@ trait Url {
         if (!$response) {
             return false;
         }
-        ddd($response);
-        return $response;
+        $delete = [
+            'uuid' => $response['node']->uuid,
+        ];
+        return $node->delete($class, $node->role_system(), $delete);
     }
 }
