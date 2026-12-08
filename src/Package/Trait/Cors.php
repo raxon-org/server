@@ -165,7 +165,9 @@ trait Cors {
             return false;
         }
         $response = $node->record($class, $node->role_system());
-        d($response);
+        $domain = $response['node']->domain ?? [];
+        $domain = array_merge($domain, $options->domain);
+        ddd($domain);
         return $response;
     }
 }
