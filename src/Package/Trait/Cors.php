@@ -189,6 +189,6 @@ trait Cors {
         $exception[] = 'Use below to get started.';
         $exception[] = 'app raxon/server cors create -domain[]=\'example.com\' -domain[]=\'*.example.com\'';
 
-        throw new Exception($exception);
+        throw new Exception(implode(PHP_EOL, $exception));
     }
 }
