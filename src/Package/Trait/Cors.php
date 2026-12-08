@@ -169,6 +169,7 @@ trait Cors {
         foreach($options->domain as $domain_add){
             $domain[] = $domain_add;
         }
+        /*
         if(
             is_array($response) &&
             array_key_exists('node', $response) &&
@@ -182,6 +183,7 @@ trait Cors {
             $response = $node->patch($class, $node->role_system(), $patch);
             return $response;
         }
+        */
         $exception = [];
         $exception[] = 'No cors object, aborting...';
         $exception[] = 'Use below to get started.';
