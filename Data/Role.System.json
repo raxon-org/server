@@ -184,6 +184,10 @@
       "#class": "Account.Permission"
     },
     {
+      "name": "System:Server:Cors:domain.delete",
+      "#class": "Account.Permission"
+    },
+    {
       "name": "System:Server:Url:import",
       "#class": "Account.Permission"
     },
