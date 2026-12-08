@@ -179,8 +179,7 @@ trait Cors {
                 'uuid' => $response['node']->uuid,
                 'domain' => $domain,
             ];
-            $response = $node->patch($class, $node->role_system(), $patch);
-            return $response;
+            return $node->patch($class, $node->role_system(), $patch);
         }
         $exception = [];
         $exception[] = 'No cors object, aborting...';
