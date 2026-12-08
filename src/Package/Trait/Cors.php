@@ -165,7 +165,6 @@ trait Cors {
             return false;
         }
         $response = $node->record($class, $node->role_system());
-        ddd($options);
         $domain = $response['node']->domain ?? [];
         foreach($options->domain as $domain_add){
             $domain[] = $domain_add;
