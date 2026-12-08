@@ -83,5 +83,42 @@ trait Url {
         return $response;
     }
 
-
+    /**
+     * @throws ObjectException
+     * @throws Exception
+     */
+    public function delete(object $flags, object $options): array|null|false
+    {
+        $object = $this->object();
+        $node = new Node($object);
+        $class = 'System.Server.Url';
+        if (!property_exists($options, 'function')) {
+            $options->function = __FUNCTION__;
+        }
+        $options->relation = false;
+        if (!Security::is_granted(
+            $class,
+            $node->role_system(),
+            $options
+        )) {
+            return false;
+        }
+        if (!property_exists($options, 'name') || empty($options->name)) {
+            throw new Exception('name property not set');
+        }
+        $response = $node->record($class, $node->role_system(), [
+            'where' => [
+                [
+                    'attribute' => 'name',
+                    'value' => $options->name,
+                    'operator' => '===',
+                ]
+            ]
+        ]);
+        if (!$response) {
+            return false;
+        }
+        ddd($response);
+        return $response;
+    }
 }
