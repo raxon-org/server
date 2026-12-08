@@ -169,7 +169,24 @@ trait Cors {
         foreach($options->domain as $domain_add){
             $domain[] = $domain_add;
         }
-        ddd($domain);
-        return $response;
+        if(
+            is_array($response) &&
+            array_key_exists('node', $response) &&
+            is_object($response['node']) &&
+            property_exists($response['node'], 'uuid')
+        ){
+            $patch = [
+                'uuid' => $response['node']->uuid,
+                'domain' => $domain,
+            ];
+            $response = $node->patch($class, $node->role_system(), $patch);
+            return $response;
+        }
+        $exception = [];
+        $exception[] = 'No cors object, aborting...';
+        $exception[] = 'Use below to get started.';
+        $exception[] = 'app raxon/server cors create -domain[]=\'example.com\' -domain[]=\'*.example.com\'';
+
+        throw new Exception($exception);
     }
 }
