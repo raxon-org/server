@@ -180,6 +180,10 @@
       "#class": "Account.Permission"
     },
     {
+      "name": "System:Server:Cors:domain.add",
+      "#class": "Account.Permission"
+    },
+    {
       "name": "System:Server:Url:import",
       "#class": "Account.Permission"
     },

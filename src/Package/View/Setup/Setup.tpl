@@ -19,5 +19,6 @@ Example:
 1. {{binary()}} raxon/server url create -name=api.example.com
 2. {{binary()}} raxon/server url create -name=admin.example.com
 3. {{binary()}} raxon/server cors create -domain[]='example.com' -domain[]='*.example.com'
+4. {{binary()}} raxon/server cors domain add -domain[]='example.com' -domain[]='*.example.com'
 
 If you want to add a domain run 'url create' & 'cors domain add'.
