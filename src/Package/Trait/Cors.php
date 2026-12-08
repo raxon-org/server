@@ -179,7 +179,6 @@ trait Cors {
                 'uuid' => $response['node']->uuid,
                 'domain' => $domain,
             ];
-            d($patch);
             $response = $node->patch($class, $node->role_system(), $patch);
             return $response;
         }
