@@ -87,7 +87,7 @@ trait Url {
      * @throws ObjectException
      * @throws Exception
      */
-    public function delete(object $flags, object $options): array|null|false
+    public function delete(object $flags, object $options): bool
     {
         $object = $this->object();
         $node = new Node($object);
