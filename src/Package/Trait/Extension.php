@@ -59,7 +59,6 @@ trait Extension {
             return $node->create($class, $node->role_system(), $record);
         }
         throw new Exception('Extension already exists...');
-
     }
 
     /**
