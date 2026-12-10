@@ -32,7 +32,7 @@ trait ContentType {
             !property_exists($options, 'extension') ||
             empty($options->extension)
         ){
-            throw new Exception('Option: name not set');
+            throw new Exception('Option: extension not set');
         }
         if(
             !property_exists($options, 'content_type') ||
