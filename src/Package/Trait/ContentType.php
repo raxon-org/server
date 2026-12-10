@@ -29,41 +29,41 @@ trait ContentType {
             return false;
         }
         if(
-            !property_exists($options, 'name') ||
-            empty($options->name)
+            !property_exists($options, 'extension') ||
+            empty($options->extension)
         ){
             throw new Exception('Option: name not set');
         }
         if(
-            !property_exists($options, 'extension') ||
-            empty($options->extension)
+            !property_exists($options, 'content_type') ||
+            empty($options->content_type)
         ){
-            throw new Exception('Option: extension not set');
+            throw new Exception('Option: content_type not set');
         }
         $response = $node->record($class, $node->role_system(), [
             'where' => [
                 [
-                    'attribute' => 'name',
-                    'value' => $options->name,
+                    'attribute' => 'extension',
+                    'value' => $options->extension,
                     'operator' => '===',
                 ],
                 'and',
                 [
-                    'attribute' => 'extension',
-                    'value' => $options->extension,
+                    'attribute' => 'content_type',
+                    'value' => $options->content_type,
                     'operator' => '===',
                 ]
             ]
         ]);
         if(!$response){
             $record = (object) [
-                'name' => $options->name,
                 'extension' => $options->extension,
+                'content_type' => $options->content_type,
                 '#class' => $class
             ];
             return $node->create($class, $node->role_system(), $record);
         }
-        throw new Exception('Extension already exists...');
+        throw new Exception('Content_type already exists...');
     }
 
     /**
@@ -86,33 +86,46 @@ trait ContentType {
         )) {
             return false;
         }
-        if(
-            !property_exists($options, 'name') ||
-            empty($options->name)
-        ){
-            throw new Exception('Option: name not set');
-        }
-        if(
-            !property_exists($options, 'extension') ||
-            empty($options->extension)
-        ){
-            throw new Exception('Option: extension not set');
-        }
-        $response = $node->record($class, $node->role_system(), [
-            'where' => [
-                [
-                    'attribute' => 'name',
-                    'value' => $options->name,
-                    'operator' => '===',
-                ],
-                'and',
-                [
-                    'attribute' => 'extension',
-                    'value' => $options->extension,
-                    'operator' => '===',
+        if(property_exists($options, 'uuid')){
+            $response = $node->record($class, $node->role_system(), [
+                'where' => [
+                    [
+                        'attribute' => 'uuid',
+                        'value' => $options->uuid,
+                        'operator' => '===',
+                    ]
                 ]
-            ]
-        ]);
+            ]);
+        } else {
+            if(
+                !property_exists($options, 'extension') ||
+                empty($options->extension)
+            ){
+                throw new Exception('Option: extension not set');
+            }
+            if(
+                !property_exists($options, 'content_type') ||
+                empty($options->content_type)
+            ){
+                throw new Exception('Option: content_type not set');
+            }
+            $response = $node->record($class, $node->role_system(), [
+                'where' => [
+                    [
+                        'attribute' => 'extension',
+                        'value' => $options->extension,
+                        'operator' => '===',
+                    ],
+                    'and',
+                    [
+                        'attribute' => 'content_type',
+                        'value' => $options->content_type,
+                        'operator' => '===',
+                    ]
+                ]
+            ]);
+        }
+
         if (!$response) {
             return false;
         }

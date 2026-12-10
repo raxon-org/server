@@ -86,33 +86,45 @@ trait Extension {
         )) {
             return false;
         }
-        if(
-            !property_exists($options, 'name') ||
-            empty($options->name)
-        ){
-            throw new Exception('Option: name not set');
-        }
-        if(
-            !property_exists($options, 'extension') ||
-            empty($options->extension)
-        ){
-            throw new Exception('Option: extension not set');
-        }
-        $response = $node->record($class, $node->role_system(), [
-            'where' => [
-                [
-                    'attribute' => 'name',
-                    'value' => $options->name,
-                    'operator' => '===',
-                ],
-                'and',
-                [
-                    'attribute' => 'extension',
-                    'value' => $options->extension,
-                    'operator' => '===',
+        if(property_exists($options, 'uuid')){
+            $response = $node->record($class, $node->role_system(), [
+                'where' => [
+                    [
+                        'attribute' => 'uuid',
+                        'value' => $options->uuid,
+                        'operator' => '===',
+                    ]
                 ]
-            ]
-        ]);
+            ]);
+        } else {
+            if(
+                !property_exists($options, 'name') ||
+                empty($options->name)
+            ){
+                throw new Exception('Option: name not set');
+            }
+            if(
+                !property_exists($options, 'extension') ||
+                empty($options->extension)
+            ){
+                throw new Exception('Option: extension not set');
+            }
+            $response = $node->record($class, $node->role_system(), [
+                'where' => [
+                    [
+                        'attribute' => 'name',
+                        'value' => $options->name,
+                        'operator' => '===',
+                    ],
+                    'and',
+                    [
+                        'attribute' => 'extension',
+                        'value' => $options->extension,
+                        'operator' => '===',
+                    ]
+                ]
+            ]);
+        }
         if (!$response) {
             return false;
         }
