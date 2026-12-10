@@ -2,12 +2,11 @@
 namespace Package\Raxon\Server\Trait;
 
 use Exception;
+use Raxon\Exception\ObjectException;
 use Raxon\Node\Module\Node;
 use Raxon\Node\Service\Security;
 
 trait Extension {
-
-    const CONNECTION = 'system';
 
     /**
      * @throws ObjectException
