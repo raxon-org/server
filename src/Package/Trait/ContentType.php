@@ -134,4 +134,30 @@ trait ContentType {
         ];
         return $node->delete($class, $node->role_system(), $delete);
     }
+
+    /**
+     * @throws ObjectException
+     * @throws Exception
+     */
+    public function list(object $flags, object $options): array|null|false
+    {
+        $object = $this->object();
+        $node = new Node($object);
+        $class = 'System.Server.ContentType';
+        if (!property_exists($options, 'function')) {
+            $options->function = __FUNCTION__;
+        }
+        if (!property_exists($options, 'relation')) {
+            $options->relation = false;
+        }
+        if (!Security::is_granted(
+            $class,
+            $node->role_system(),
+            $options
+        )) {
+            return false;
+        }
+        $options_list = (array)$options;
+        return $node->list($class, $node->role_system(), $options_list);
+    }
 }
