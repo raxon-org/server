@@ -42,6 +42,7 @@ trait Extension {
                     'value' => $options->name,
                     'operator' => '===',
                 ],
+                'and',
                 [
                     'attribute' => 'extension',
                     'value' => $options->extension,
