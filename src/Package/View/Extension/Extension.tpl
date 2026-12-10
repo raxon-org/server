@@ -9,3 +9,4 @@ Submodule: {{$request.submodule|>string.uppercase.first}}
 
 {{binary()} {{$request.package}} {{$request.module}} create
 {{binary()} {{$request.package}} {{$request.module}} delete
+
