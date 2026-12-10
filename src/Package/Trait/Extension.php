@@ -75,7 +75,7 @@ trait Extension {
     {
         $object = $this->object();
         $node = new Node($object);
-        $class = 'System.Server.Url';
+        $class = 'System.Server.Extension';
         if (!property_exists($options, 'function')) {
             $options->function = __FUNCTION__;
         }
