@@ -7,6 +7,6 @@ Module: {{$request.module|>string.uppercase.first}}
 Submodule: {{$request.submodule|>string.uppercase.first}}
 {{/if}}
 
-{{binary()} {{$request.package}} {{$request.module}} create
-{{binary()} {{$request.package}} {{$request.module}} delete
+{{binary()}} {{$request.package}} {{$request.module}} create
+{{binary()}} {{$request.package}} {{$request.module}} delete
 
