@@ -39,7 +39,7 @@ trait Setup {
             )
         ){
             $exception = new Exception('Only root and after that www-data can configure public create...');
-            Event::trigger($object, 'raxon.org.server.public.create', [
+            Event::trigger($object, 'raxon.server.public.create', [
                 'options' => $options,
                 'exception' => $exception
             ]);
@@ -127,7 +127,7 @@ trait Setup {
                 echo 'Imported ' . count($content_type_list) . ' contentTypes in node' . PHP_EOL;
                 $this->extension_content_type_cross_reference($content_type_list, $extension_list);
                 echo 'Server public directory (' . $response['node']->public .') configured (create)' . PHP_EOL;
-                Event::trigger($object, 'raxon.org.server.public.create', [
+                Event::trigger($object, 'raxon.server.public.create', [
                     'options' => $options,
                     'response' => $response
                 ]);
@@ -183,7 +183,7 @@ trait Setup {
                 Dir::is($response['node']->public)
             ){
                 echo 'Server public directory (' . $response['node']->public .') configured (patch)' . PHP_EOL;
-                Event::trigger($object, 'raxon.org.server.public.create', [
+                Event::trigger($object, 'raxon.server.public.create', [
                     'options' => $options,
                     'response' => $response
                 ]);
@@ -195,7 +195,7 @@ trait Setup {
                 array_key_exists('error', $response)
             ){
                 $result = Core::object($response, Core::OBJECT_JSON) . PHP_EOL;
-                Event::trigger($object, 'raxon.org.server.public.create', [
+                Event::trigger($object, 'raxon.server.public.create', [
                     'options' => $options,
                     'response' => $response
                 ]);
@@ -203,7 +203,7 @@ trait Setup {
             }
         }
         $exception = new Exception('Server public directory (' . $options['public'] .') not configured...');
-        Event::trigger($object, 'raxon.org.server.public.create', [
+        Event::trigger($object, 'raxon.server.public.create', [
             'options' => $options,
             'exception' => $exception
         ]);
@@ -267,8 +267,9 @@ trait Setup {
                 }
             }
             if(!$is_found){
+                $ext = '.' . $extension->name;
                 echo Cli::error('Extension ' . $extension->name . ' not found in the "content-type list", please add it manually.') . PHP_EOL;
-                echo Core::binary($object) . ' raxon/server extension create -name=' . $extension->name . ' -extension=...'  .  PHP_EOL;
+                echo Core::binary($object) . ' raxon/server extension create -name=' . $extension->name . ' -extension='  . $ext . PHP_EOL;
             } else {
                 $is_found = false;
             }
@@ -313,11 +314,13 @@ trait Setup {
             }
             if(!$is_found){
                 if(is_object($content_type)){
+                    $extension = '.' . $content_type->extension;
                     echo Cli::error('Extension ' . $content_type->extension . ' not found in the "extension list", please add it manually.') . PHP_EOL;
+                    echo Core::binary($object) . ' raxon/server extension create -name=' . $content_type->extension . ' -extension='  .  $extension . PHP_EOL;
                 } else {
                     ddd($content_type);
                 }
-                echo Core::binary($object) . ' raxon/server extension create -extension=' . $content_type->extension . ' -file_extension=... ' .  PHP_EOL;
+
             } else {
                 $is_found = false;
             }
@@ -344,7 +347,7 @@ trait Setup {
             )
         ){
             $exception = new Exception('Only root and after that www-data can restore...');
-            Event::trigger($object, 'raxon.org.server.reset', [
+            Event::trigger($object, 'raxon.server.reset', [
                 'options' => $options,
                 'exception' => $exception
             ]);
@@ -436,7 +439,7 @@ trait Setup {
                 Dir::is($response['node']->public)
             ){
                 echo 'Server public directory (' . $response['node']->public .') configured (create)' . PHP_EOL;
-                Event::trigger($object, 'raxon.org.server.reset', [
+                Event::trigger($object, 'raxon.server.reset', [
                     'options' => $options,
                     'response' => $response
                 ]);
@@ -480,7 +483,7 @@ trait Setup {
                 Dir::is($response['node']->public)
             ){
                 echo 'Server public directory (' . $response['node']->public .') configured (patch)' . PHP_EOL;
-                Event::trigger($object, 'raxon.org.server.reset', [
+                Event::trigger($object, 'raxon.server.reset', [
                     'options' => $options,
                     'response' => $response
                 ]);
@@ -492,7 +495,7 @@ trait Setup {
                 array_key_exists('error', $response)
             ){
                 $result = Core::object($response, Core::OBJECT_JSON) . PHP_EOL;
-                Event::trigger($object, 'raxon.org.server.reset', [
+                Event::trigger($object, 'raxon.server.reset', [
                     'options' => $options,
                     'response' => $response
                 ]);
@@ -500,7 +503,7 @@ trait Setup {
             }
         }
         $exception = new Exception('Server public directory (' . $options['public'] .') not configured...');
-        Event::trigger($object, 'raxon.org.server.reset', [
+        Event::trigger($object, 'raxon.server.reset', [
             'options' => $options,
             'exception' => $exception
         ]);
